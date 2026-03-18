@@ -27,6 +27,11 @@ test.describe('Calculator App Tests', () => {
     await page.getByRole('textbox', { name: 'Enter an integer' }).click();
   });
 
+   test('Valid input with negative number -3', async ({ page }) => {
+    await page.fill('input[type="text"]', '-3');
+    await page.click('button:has-text("Calculate")');
+  });
+  
     test('Valid input calculation with large number', async ({ page }) => {
     await page.fill('input[type="text"]', '510');
     await page.click('button:has-text("Calculate")');
